@@ -1,0 +1,18 @@
+{
+  "title": "A Truncated Majorana Shutter: Archival Verification and Figure Suite",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Vahedi, Ali",
+      "affiliation": "Department of Physics, Kharazmi University, Tehran, Iran"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2608.30723",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}
