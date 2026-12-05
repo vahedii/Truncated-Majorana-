@@ -2,6 +2,7 @@
 
 Archival verification suite and final journal submission package for *"A Truncated Majorana Shutter: Channel-Resolved Statistics, Topological Vacuum Orthogonality, and Pauli-Blocked Quasiparticle Depletion"* (Ali Vahedi, Department of Physics, Kharazmi University; extended version of `arXiv:2608.30723`).
 
+- **Versioned Zenodo DOI (`v1.2.0`):** [10.5281/zenodo.24869191](https://doi.org/10.5281/zenodo.24869191)
 - **Versioned Zenodo DOI (`v1.0.0`):** [10.5281/zenodo.24865835](https://doi.org/10.5281/zenodo.24865835)
 - **All-versions Concept DOI:** [10.5281/zenodo.24865834](https://doi.org/10.5281/zenodo.24865834)
 - **License:** MIT (`LICENSE`)
