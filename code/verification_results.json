@@ -1,0 +1,97 @@
+{
+  "version": "1.0.0",
+  "unit_tests": {
+    "test1_point_interaction_and_fourier": "PASS",
+    "test2_mellin_normalization": "PASS",
+    "test3_bogoliubov_car_and_odd_sector": "PASS",
+    "test4_single_channel_fano_and_covariance": "PASS",
+    "test5_channel_resolved_pauli_depletion": "PASS",
+    "test6_nyquist_seam_and_smooth_uv": "PASS",
+    "test7_fixed_spectral_flow_difference": "PASS"
+  },
+  "mellin_audit": {
+    "pi/3": {
+      "C_qp": 0.05066059182116886,
+      "kappa2_pair": 0.021108579925487064,
+      "gamma_bulk": 0.027777777777777856,
+      "c_S": 0.07372185239625889
+    },
+    "pi/2": {
+      "C_qp": 0.10132118364233772,
+      "kappa2_pair": 0.0337737278807794,
+      "gamma_bulk": 0.06249999999999627,
+      "c_S": 0.10696222515960624
+    },
+    "2.5": {
+      "C_qp": 0.182494003037055,
+      "kappa2_pair": 0.036464016777562044,
+      "gamma_bulk": 0.15831434944115277,
+      "c_S": 0.11717240477991682
+    }
+  },
+  "fano_channel_audit": {
+    "pi/2": {
+      "F_pair": 0.6666666666666667,
+      "Fq_tot": 1.3333333333333335,
+      "Fq_R_analytic": 0.8333333333333334,
+      "Fq_R_numeric": 0.833113431644936,
+      "Cov_RL_over_NR": 0.5000000000000001
+    },
+    "2.5": {
+      "F_pair": 0.3996187948176888,
+      "Fq_tot": 0.7992375896353776,
+      "Fq_R_analytic": 0.6998093974088444,
+      "Fq_R_numeric": 0.6985697382132395,
+      "Cov_RL_over_NR": 0.09942819222653315
+    },
+    "pi": {
+      "F_pair": 0.33333333333333337,
+      "Fq_tot": 0.6666666666666667,
+      "Fq_R_analytic": 0.6666666666666667,
+      "Fq_R_numeric": 0.6640369021698865,
+      "Cov_RL_over_NR": 3.749399456654644e-33
+    }
+  },
+  "channel_resolved_depletion": {
+    "dth=2.00_w=3.0": {
+      "Delta_NR": -0.12652685576445075,
+      "Delta_NL": 0.11940537352144928,
+      "Delta_Nq": -0.007121482243001465
+    },
+    "dth=2.50_w=3.0": {
+      "Delta_NR": -0.3326446532350194,
+      "Delta_NL": 0.05172492019025953,
+      "Delta_Nq": -0.28091973304475987
+    },
+    "dth=2.50_w=6.0": {
+      "Delta_NR": -0.6236058553752376,
+      "Delta_NL": 0.0196011671622968,
+      "Delta_Nq": -0.6040046882129408
+    },
+    "dth=3.14_w=3.0": {
+      "Delta_NR": -0.4223404752272317,
+      "Delta_NL": 2.100863061245008e-33,
+      "Delta_Nq": -0.4223404752272317
+    }
+  },
+  "nyquist_seam_audit": {
+    "sharp_M16384": {
+      "k2_0": 0.5154875720603305,
+      "k2_Nyq": 0.5154875717682377,
+      "slope": 0.10125177267116081,
+      "pred_2BO": 0.10132118364233776
+    },
+    "smooth_uv_M16384": {
+      "k2_0": 0.5154488824388577,
+      "k2_Nyq": 2.5645421103661835e-08,
+      "slope": 0.050625886308527386,
+      "pred_BO": 0.05066059182116888
+    }
+  },
+  "spectral_flow_fixed_check": {
+    "differenced_det_slope_384_768": 1.2665868678770558,
+    "analytic_2_beta_sq": 1.2665147955292224,
+    "sv_local_exp_384_768": 1.1863582357253644,
+    "analytic_2_h_over_pi_minus_1": 1.183098861837907
+  }
+}
