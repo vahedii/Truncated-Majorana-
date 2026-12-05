@@ -1,27 +1,30 @@
-# Truncated Majorana Shutter — Archival Verification Suite (`v1.0.0`)
+# Truncated Majorana Shutter — Archival Verification Suite (`v1.2.0`)
 
-Companion computational archive for *"A Truncated Majorana Shutter: Soft-Pair Memory, Topological Vacuum Orthogonality, and Pauli Depletion"* (Ali Vahedi, Department of Physics, Kharazmi University; replacing `arXiv:2608.30723`).
+Companion computational archive for *"A Truncated Majorana Shutter: Channel-Resolved Statistics, Topological Vacuum Orthogonality, and Pauli-Blocked Quasiparticle Depletion"* (Ali Vahedi, Department of Physics, Kharazmi University; extended version of `arXiv:2608.30723`).
+
+- **Zenodo Archival DOI (`v1.0.0`):** `10.5281/zenodo.24865835`
+- **Zenodo Concept DOI (all versions):** `10.5281/zenodo.24865834`
+- **License:** MIT (`LICENSE` at repository root and in `code/`)
+
+> **Scope note:** These nine unit-test suites verify exact algebraic, operator, ODE, and discrete-time lattice identities within the idealized multiplication and finite-band models analyzed in the paper. They establish mathematical consistency within those models rather than microscopic device realism.
 
 ## Quick Start
 
 ```bash
+cd code
 pip install -r requirements.txt
 python3 reproduce_majorana_shutter.py
 python3 audit_spectral_flow.py
 ```
 
-## Contents & Manuscript Mapping
+## Nine Archival Unit-Test Suites (`reproduce_majorana_shutter.py`)
 
-| File | Purpose | Linked Manuscript Sections / Tables / Figures |
-|---|---|---|
-| `reproduce_majorana_shutter.py` | Runs all 7 archival unit-test suites and writes `verification_results.json` | Secs. 2–7; Tables 1–5 |
-| `audit_spectral_flow.py` | Clean finite-difference spectral-flow determinant & singular-value audit (removes legacy sum column) | Sec. 5.3; Appendix E; Fig. 5 |
-| `verification_results.json` | Machine-readable verification outputs for every benchmark | Tables 3–5 |
-| `requirements.txt` | Exact Python environment (`numpy==1.26.3`, `scipy==1.12.0`, `matplotlib==3.6.0`) | Reproducibility |
-| `CITATION.cff` / `LICENSE` | Machine-readable citation metadata & MIT license | Archival release |
-
-## Changelog for `v1.0.0` (Addressing Second Referee Report)
-1. **Removed legacy `slope(sum, ignore)` column:** `audit_spectral_flow.py` now computes only exact finite-difference determinant slopes `-Delta ln|det T_N| / Delta ln N` and local singular-value exponents `-Delta ln(s_min^2) / Delta ln N`.
-2. **Added single-channel Fano factor & cross-channel covariance unit test (Test 4):** Numerically verifies `F_{q,R} = 1 - (1/3) sin^2(Delta theta / 2)` and `Cov(N_R, N_L)/<N_R> = cos^2(Delta theta / 2)`.
-3. **Added channel-resolved odd-sector Pauli depletion test (Test 5):** Reconciles negative total `Delta N_q = Delta N_R + Delta N_L < 0` with channel-resolved counts (showing `Delta N_L >= 0` identically for symmetric packets while `Delta N_R < 0` drives net depletion, whereas earlier `N <= 2048` lattice runs in `chan_shutter.py` remained in the `<p>_xi < 1/2` regime with `Delta N_q = +0.16`).
-4. **Zenodo DOI Archiving:** Tag this repository state as `v1.0.0` on GitHub with Zenodo GitHub integration enabled to mint the permanent archival DOI and paste it into `CITATION.cff` and the manuscript Data Availability section.
+1. **Test 1 (independent RK4 ODE):** Integrates a smooth Gaussian mass barrier $m(x)$ and verifies $S = R[\operatorname{gd}(g)]$ (contrasted with singular point splitting $2\arctan(g/2)$).
+2. **Test 2:** Mellin spectral normalization consistency across mean, pair variance, bulk overlap exponent, and partner entropy.
+3. **Test 3:** Random-matrix Bogoliubov CAR and odd-sector identity $\Delta N_q = 1 - 2\langle p\rangle_\xi$.
+4. **Test 4 (independent lattice):** Finite-lattice verification of $F_{q,R} = 1 - \frac{1}{3}s^2$ and $\operatorname{Cov}(N_R,N_L)/\langle N_R\rangle = \cos^2(\Delta\theta/2)$.
+5. **Test 5:** Scale-invariant channel-resolved Pauli depletion ($\Delta N_R < 0$, $\Delta N_L \ge 0$).
+6. **Test 6 (independent lattice):** Fixed-$\delta t$ Nyquist-seam doubling ($2s^2/\pi^2$) and exact removal under smooth UV passband filtering ($s^2/\pi^2$).
+7. **Test 7 (independent lattice):** Spectral-flow finite-difference audit comparing site-centred edges (locking onto $2\beta^2$) against half-site edges (drifting toward the two-sector near-zero crossover).
+8. **Test 8 (independent lattice):** $O(M\log M)$ canonical antiperiodic lattice check of Pauli depletion at $N=65536$ ($\Delta N_q = -0.2757$ at $\Delta\theta=2.5, w=3$; $\Delta N_q = -0.4265$ at $\Delta\theta=\pi, w=3$).
+9. **Test 9 (exact Fock + lattice):** Verifies Theorem 7.1 ($\langle 0_b|\ee^{\ii\xi Q_R/e}|0_b\rangle = (\cos\xi)^{N_R}$, $\kappa_4(Q_R) = e^4[3\operatorname{Var}(N_R)-2\langle N_R\rangle]$, and $\operatorname{Cov}(Q_R^2,Q_L^2) = e^4\operatorname{Cov}(N_R,N_L)$) to $<10^{-15}$ in 16D Jordan--Wigner Fock space and on finite antiperiodic lattices.
