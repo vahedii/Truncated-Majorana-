@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or verification suite, please cite the accompanying manuscript and archival release."
+title: "A Truncated Majorana Shutter: Archival Verification & Figure Suite"
+version: 1.0.0
+date-released: 2026-12-05
+license: MIT
+authors:
+  - family-names: Vahedi
+    given-names: Ali
+    affiliation: "Department of Physics, Kharazmi University, Tehran, Iran"
+    email: "vahedi@khu.ac.ir"
+doi: "10.5281/zenodo.24865835"
+repository-code: "https://github.com/vahedii/Truncated-Majorana-"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24865835"
+    description: "Zenodo archive of release v1.0.0 (version DOI)"
+  - type: doi
+    value: "10.5281/zenodo.24865834"
+    description: "Zenodo concept DOI (all versions)"
+  - type: other
+    value: "arXiv:2608.30723"
+    description: "Companion arXiv preprint"
