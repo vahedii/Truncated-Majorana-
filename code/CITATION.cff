@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or verification suite, please cite the accompanying manuscript and archival release."
+title: "A Truncated Majorana Shutter: Archival Verification & Figure Suite"
+version: 1.0.0
+date-released: 2026-12-05
+license: MIT
+authors:
+  - family-names: Vahedi
+    given-names: Ali
+    affiliation: "Department of Physics, Kharazmi University, Tehran, Iran"
+    email: "vahedi@khu.ac.ir"
+repository-code: "https://github.com/vahedii/Truncated-Majorana-"
+identifiers:
+  - type: other
+    value: "arXiv:2608.30723"
+    description: "Companion arXiv preprint"
