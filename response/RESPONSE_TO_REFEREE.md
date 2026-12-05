@@ -1,0 +1,18 @@
+# Point-by-Point Response to Referee Audits (v4.2)
+
+**Manuscript:** *A Truncated Majorana Shutter: Channel-Resolved Statistics, Topological Vacuum Orthogonality, and Pauli-Blocked Quasiparticle Depletion* (extended version of `arXiv:2608.30723`)  
+**Author:** Ali Vahedi (Department of Physics, Kharazmi University)
+
+## Part I: Consensus Scientific Audit Resolutions
+1. **Exact Channel-to-Contact Operator Map (Sec. 7.1, Sec. 7.2, Theorem 7.1, Table 6, Unit Test 9):** Explained the Cooper-pair-assisted $50/50$ $\pm e$ conversion of neutral Majoranas at metallic contacts and proved the exact all-orders operator map $\langle 0_{b_R}0_{b_L}|\exp[\mathrm{i}(\xi_R Q_{R,\mathrm{phys}}+\xi_L Q_{L,\mathrm{phys}})/e]|0_{b_R}0_{b_L}\rangle = (\cos\xi_R)^{N_{\mathrm{out},R}}(\cos\xi_L)^{N_{\mathrm{out},L}}$ under four explicit ideal-contact assumptions. Derived $\operatorname{Cov}(Q_R,Q_L)=0$, $F_{q,R} = \frac{1}{3}[2 + \kappa_4(Q_R)/(e^2\kappa_2(Q_R))]$ (unifying $F_{q,R}=1-\frac{1}{3}s^2$ with $\kappa_4/(e^2\kappa_2)=\cos^2(\Delta\theta/2)$), and $\operatorname{Cov}(Q_R^2,Q_L^2) = e^4\operatorname{Cov}(N_R,N_L)$. Verified to $1.2\times 10^{-16}$ in 16D Jordan--Wigner Fock space and $10^{-15}$ on finite antiperiodic lattices (Unit Test 9).
+2. **Eliminated "charge" ambiguity for neutral Majoranas:** Renamed "rotation-charge" everywhere to the neutral **$SO(2)$ channel-polarization number** $P_{SO(2)} = N_+ - N_-$ (explicitly not electric charge).
+3. **Effective benchmark vs. multi-device realizability & adiabatic window (Secs. 1.2, 2.2, 8.2):** Framed the $SO(2)$ shutter explicitly as an effective field-theoretic benchmark realized by distinct platforms across angular regimes (normal barrier for $|\theta_{\mathrm{fw}}|<\pi/2$, Josephson vortex junction for $|\Delta\theta|=\pi$, cascaded interferometers for $2\pi n$ loops) and cited Flór, Donís-Vela, Beenakker & Lemut, *Phys. Rev. B* **108**, 235309 (2023) on $\tau\gg W/v$ and non-adiabatic residual excitations.
+4. **Clean split of proved partner entropy vs. conjectural channel entropy (Secs. 1.2, 4.3, 4.4):** Separated Sec. 4.3 (proved $\tanh$ partner entropy) from Sec. 4.4 (conjectural outgoing-channel entropy $S_{R:L}$), flagging the conjectural status at first mention and citing Leschke, Sobolev & Spitzer, *J. Phys. A* **49**, 30LT04 (2016); Corrigendum **50**, 129501 (2017).
+5. **Boxed regulator warning, narrative proof guide & code-scope caveat (Secs. 1.2, 7.3, Data Availability):** Added narrative status guide before Table 1, isolated fixed-$\delta t$ Nyquist doubling inside a framed *Regulator-Specific Scope* box in Sec. 7.3, and stated explicitly that the nine archival unit tests verify mathematical identities within idealized multiplication and lattice models rather than microscopic device realism.
+
+## Part II: Prior Referee Resolutions Retained in v4.2
+- Smooth finite-width Gudermannian angle $\theta_{\mathrm{fw}}=\operatorname{gd}(g)<\pi/2$ (Unit Test 1, RK4 ODE) vs. singular point splitting; Sec. 2.2 contradictions resolved.
+- Novelty narrowed explicitly relative to leviton physics (Abstract, Sec. 1.2, Table 2, Sec. 4.2).
+- Site-centred vs. half-site spectral-flow qualification with Fisher--Hartwig citations (App. E, Unit Test 7).
+- Independent $N=65536$ discrete-time lattice Pauli-depletion verification (Table 4, Fig. 6, Unit Test 8) and UV-tail explanation of the $w=6$ gap.
+- Verified Onsager Rukan *et al.* PRL citation (`doi:10.1103/94pm-hp34`, `arXiv:2510.21636`), live Zenodo DOIs (`10.5281/zenodo.24865835` / `24865834`), root `.zenodo.json` + MIT `LICENSE`, and zero-warning / zero-overfull 34-page PDF.
