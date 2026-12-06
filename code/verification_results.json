@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.3.1",
   "unit_tests": {
     "test1_finite_width_gd_and_point_splitting": "PASS",
     "test2_mellin_normalization": "PASS",
@@ -12,7 +12,7 @@
     "test9_exact_channel_to_contact_operator_map": "PASS",
     "test10_realspace_tight_binding_hamiltonian_mfg": "PASS"
   },
-  "contact_regularization_audit": {
+  "contact_regularization_check": {
     "g=0.5": {
       "theta_fw_gd": 0.48038107913372946,
       "theta_ps_2arctan": 0.4899573262537283
@@ -30,7 +30,7 @@
       "theta_ps_2arctan": 2.3805798993650633
     }
   },
-  "mellin_audit": {
+  "mellin_check": {
     "pi/3": {
       "C_qp": 0.05066059182116886,
       "kappa2_pair": 0.021108579925487064,
@@ -50,26 +50,26 @@
       "c_S": 0.11717240477991682
     }
   },
-  "fano_channel_audit": {
+  "fano_channel_check": {
     "pi/2": {
       "F_pair": 0.6666666666666667,
       "Fq_tot": 1.3333333333333335,
       "Fq_R_analytic": 0.8333333333333334,
-      "Fq_R_numeric": 0.833113431644936,
+      "Fq_R_numeric": 0.8331134316449359,
       "Cov_RL_over_NR": 0.5000000000000001
     },
     "2.5": {
       "F_pair": 0.3996187948176888,
       "Fq_tot": 0.7992375896353776,
       "Fq_R_analytic": 0.6998093974088444,
-      "Fq_R_numeric": 0.6985697382132395,
+      "Fq_R_numeric": 0.698569738213239,
       "Cov_RL_over_NR": 0.09942819222653315
     },
     "pi": {
       "F_pair": 0.33333333333333337,
       "Fq_tot": 0.6666666666666667,
       "Fq_R_analytic": 0.6666666666666667,
-      "Fq_R_numeric": 0.6640369021698865,
+      "Fq_R_numeric": 0.6640369021698845,
       "Cov_RL_over_NR": 3.749399456654644e-33
     }
   },
@@ -95,7 +95,7 @@
       "Delta_Nq": -0.4223404752272317
     }
   },
-  "nyquist_seam_audit": {
+  "nyquist_seam_check": {
     "sharp_M16384": {
       "k2_0": 0.5154875720603305,
       "k2_Nyq": 0.5154875717682377,
@@ -104,86 +104,88 @@
     },
     "smooth_uv_M16384": {
       "k2_0": 0.5154488824388577,
-      "k2_Nyq": 2.5645421103661835e-08,
+      "k2_Nyq": 2.5645421103656938e-08,
       "slope": 0.050625886308527386,
       "pred_BO": 0.05066059182116888
     }
   },
-  "spectral_flow_audit": {
+  "spectral_flow_check": {
     "site_centred": {
-      "differenced_det_slope_384_768": 1.2665868678770558,
-      "sv_local_exp_384_768": 1.1863582357253644
+      "differenced_det_slope_384_768": 1.266586867877011,
+      "sv_local_exp_384_768": 1.1863582357253466
     },
     "half_site": {
-      "differenced_det_slope_384_768": 1.3152586813429077,
-      "sv_local_exp_384_768": 1.4839321656391338
+      "differenced_det_slope_384_768": 1.315258681342963,
+      "sv_local_exp_384_768": 1.4839321656391415
     }
   },
   "lattice_pauli_depletion_N65536": {
     "dth=2.5_w=3.0_N65536": {
-      "p_xi": 0.6378346725861741,
-      "Delta_NR": -0.33634094316958063,
-      "Delta_NL": 0.06067159799723322,
-      "Delta_Nq": -0.2756693451723474
+      "p_xi": 0.6378346725861782,
+      "Delta_NR": -0.33634094316958435,
+      "Delta_NL": 0.0606715979972335,
+      "Delta_Nq": -0.27566934517235087
     },
     "dth=2.5_w=6.0_N65536": {
-      "p_xi": 0.6698645000297813,
-      "Delta_NR": -0.44867419732728575,
-      "Delta_NL": 0.1089451972677238,
-      "Delta_Nq": -0.33972900005956197
+      "p_xi": 0.6698645000297749,
+      "Delta_NR": -0.4486741973272811,
+      "Delta_NL": 0.10894519726772235,
+      "Delta_Nq": -0.33972900005955875
     },
     "dth=pi_w=3.0_N65536": {
-      "p_xi": 0.7132247420055645,
-      "Delta_NR": -0.4295277022593303,
-      "Delta_NL": 0.003078218248201566,
-      "Delta_Nq": -0.4264494840111287
+      "p_xi": 0.7132247420055515,
+      "Delta_NR": -0.4295277022593199,
+      "Delta_NL": 0.0030782182482015485,
+      "Delta_Nq": -0.4264494840111184
     },
     "dth=pi_w=6.0_N65536": {
-      "p_xi": 0.7645986645211923,
-      "Delta_NR": -0.5845166244360123,
-      "Delta_NL": 0.05531929539362801,
-      "Delta_Nq": -0.5291973290423843
+      "p_xi": 0.7645986645211809,
+      "Delta_NR": -0.5845166244360045,
+      "Delta_NL": 0.05531929539362701,
+      "Delta_Nq": -0.5291973290423775
     }
   },
-  "channel_to_contact_map_audit": {
-    "max_jw_fock_err": 1.182160275045642e-16,
+  "channel_to_contact_map_check": {
+    "max_jw_fock_err": 1.6915110622252185e-16,
+    "odd_sector_shot_noise_quieting_delta_varQ": -0.7000000000000002,
+    "defect_mode_varQ_floor": 1.0,
     "lattice_checks": {
       "pi/2": {
-        "max_all_orders_cf_err": 1.2212453270876722e-15,
-        "cov_Q2_minus_cov_NRL": 4.440892098500626e-16,
+        "max_all_orders_cf_err": 1.4432899320127035e-15,
+        "cov_Q2_minus_cov_NRL": 3.3306690738754696e-16,
         "mean_NR": 0.5988047143228472,
         "3_VarNR_minus_2_meanNR": 0.3819705690206865
       },
       "2.5": {
-        "max_all_orders_cf_err": 6.661338147750939e-16,
-        "cov_Q2_minus_cov_NRL": 2.220446049250313e-16,
-        "mean_NR": 1.2311798506828393,
-        "3_VarNR_minus_2_meanNR": 0.3014977923326354
+        "max_all_orders_cf_err": 7.771561172376096e-16,
+        "cov_Q2_minus_cov_NRL": 1.1102230246251565e-16,
+        "mean_NR": 1.2311798506828395,
+        "3_VarNR_minus_2_meanNR": 0.30149779233263496
       }
     }
   },
-  "realspace_tight_binding_mfg_audit": {
+  "realspace_tight_binding_mfg_check": {
     "mfg_leviton_n400": {
       "n": 400,
-      "Ne": 1.0003180482391338,
-      "dNe": 0.022914886653841116,
-      "top_eval": 0.9998964340652473
+      "Ne": 1.0003180482391334,
+      "dNe": 0.022914886653868385,
+      "top_eval": 0.9998964340652464
     },
     "two_majorana_chain_n1600_dth_pi": {
       "n": 1600,
       "dtheta": 3.141592653589793,
-      "p_xi": 0.5440244575357082,
-      "Delta_N1": -0.09702151842141976,
-      "Delta_N2": 0.008972603350187906,
-      "Delta_Nq": -0.08804891507123186
+      "p_xi": 0.5440244575357638,
+      "Delta_N1": -0.09702151842149592,
+      "Delta_N2": 0.008972603350187354,
+      "Delta_Nq": -0.08804891507130858
     },
     "two_majorana_chain_n1600_dth_2p5": {
       "n": 1600,
       "dtheta": 2.5,
-      "p_xi": 0.4749145099326959,
-      "Delta_N1": -0.08082862106294275,
-      "Delta_N2": 0.1309996011977388,
-      "Delta_Nq": 0.05017098013479604
+      "p_xi": 0.4749145099327454,
+      "Delta_N1": -0.08082862106300337,
+      "Delta_N2": 0.13099960119773219,
+      "Delta_Nq": 0.050170980134728815
     }
   }
 }

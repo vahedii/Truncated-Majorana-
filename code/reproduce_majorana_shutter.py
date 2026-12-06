@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Archival Verification & Reproduction Suite (v1.3.0) for:
+Archival Verification & Reproduction Suite (v1.3.2) for:
 "A Truncated Majorana Shutter: Channel-Resolved Statistics, Topological Vacuum
 Orthogonality, and Pauli-Blocked Quasiparticle Depletion"
 
@@ -11,7 +11,7 @@ consistency within those models rather than microscopic device realism.
 
 Author: Ali Vahedi
 License: MIT
-Zenodo Archive: doi:10.5281/zenodo.24865835 (v1.0.0) / doi:10.5281/zenodo.24865834 (all versions)
+Zenodo Archive: doi:10.5281/zenodo.24865834 (all versions)
 
 Run:
     python3 reproduce_majorana_shutter.py
@@ -20,7 +20,7 @@ import json
 import numpy as np
 from scipy import integrate, linalg
 from scipy.linalg import solve_banded
-from audit_spectral_flow import build_two_edge_toeplitz
+from spectral_flow import build_two_edge_toeplitz
 
 def smooth_ramp(x):
     ax = np.abs(x)
@@ -111,10 +111,10 @@ def jordan_wigner_ops(n_modes):
     return ops
 
 def run_all_tests():
-    results = {"version": "1.3.0", "unit_tests": {}}
+    results = {"version": "1.3.1", "unit_tests": {}}
 
     # Test 1: Independent RK4 finite-width Gudermannian contact vs singular point-splitting
-    contact_audit = {}
+    contact_check = {}
     for g in [0.5, 1.0, 2.0, 5.0]:
         S_fw = solve_finite_width_contact_ode(g)
         th_gd = 2.0 * np.arctan(np.tanh(g / 2.0))
@@ -125,14 +125,14 @@ def run_all_tests():
                                np.array([[1.0, g/2.0], [-g/2.0, 1.0]]))
         R_ps = np.array([[np.cos(th_ps), np.sin(th_ps)], [-np.sin(th_ps), np.cos(th_ps)]])
         assert np.allclose(S_ps, R_ps, atol=1e-14)
-        contact_audit[f"g={g}"] = {"theta_fw_gd": float(th_gd), "theta_ps_2arctan": float(th_ps)}
+        contact_check[f"g={g}"] = {"theta_fw_gd": float(th_gd), "theta_ps_2arctan": float(th_ps)}
     gp0, gm0 = compute_G_tanh(np.array([0.0]), -np.pi/2)
     assert abs(abs(gp0[0])**2 + abs(gm0[0])**2 - 4.0) < 1e-12
-    results["contact_regularization_audit"] = contact_audit
+    results["contact_regularization_check"] = contact_check
     results["unit_tests"]["test1_finite_width_gd_and_point_splitting"] = "PASS"
 
     # Test 2: Mellin spectral normalization consistency
-    mellin_audit = {}
+    mellin_check = {}
     for name, dth in [("pi/3", np.pi/3), ("pi/2", np.pi/2), ("2.5", 2.5)]:
         s = np.sin(dth / 2.0)
         mp, _ = integrate.quad(lambda k: (s**2 / np.cosh(np.pi*k)**2)/(2*np.pi), -15, 15)
@@ -143,8 +143,8 @@ def run_all_tests():
         assert abs(2*mp - (1 - np.cos(dth))/np.pi**2) < 1e-13
         assert abs(vp - (s**2 - (2/3)*s**4)/np.pi**2) < 1e-13
         assert abs(gb - (dth/(2*np.pi))**2) < 1e-13
-        mellin_audit[name] = {"C_qp": 2*mp, "kappa2_pair": vp, "gamma_bulk": gb, "c_S": cS}
-    results["mellin_audit"] = mellin_audit
+        mellin_check[name] = {"C_qp": 2*mp, "kappa2_pair": vp, "gamma_bulk": gb, "c_S": cS}
+    results["mellin_check"] = mellin_check
     results["unit_tests"]["test2_mellin_normalization"] = "PASS"
 
     # Test 3: Bogoliubov CAR & Odd-sector identity
@@ -163,7 +163,7 @@ def run_all_tests():
     results["unit_tests"]["test3_bogoliubov_car_and_odd_sector"] = "PASS"
 
     # Test 4: Independent finite-lattice single-channel Fano factor F_{q,R} = 1 - (1/3)s^2
-    fano_audit = {}
+    fano_check = {}
     for name, dth in [("pi/2", np.pi/2), ("2.5", 2.5), ("pi", np.pi)]:
         s2 = np.sin(dth/2)**2
         rows = []
@@ -192,14 +192,14 @@ def run_all_tests():
         FqR_num = (dt1 + dt2) / dm
         FqR_pred = 1.0 - (1.0/3.0) * s2
         assert abs(FqR_num - FqR_pred) < 5e-3
-        fano_audit[name] = {
+        fano_check[name] = {
             "F_pair": 1.0 - (2.0/3.0)*s2,
             "Fq_tot": 2.0*(1.0 - (2.0/3.0)*s2),
             "Fq_R_analytic": FqR_pred,
             "Fq_R_numeric": FqR_num,
             "Cov_RL_over_NR": float(np.cos(dth/2)**2),
         }
-    results["fano_channel_audit"] = fano_audit
+    results["fano_channel_check"] = fano_check
     results["unit_tests"]["test4_single_channel_fano_and_covariance"] = "PASS"
 
     # Test 5: Channel-resolved Pauli depletion (scale-invariant Mellin)
@@ -237,26 +237,26 @@ def run_all_tests():
     last_sm, sl_sm = nyq_run(True)
     pred_BO = np.sin(np.pi/4)**2 / np.pi**2
     assert abs(sl_sh - 2*pred_BO) < 5e-4 and abs(sl_sm - pred_BO) < 5e-4 and last_sm[2] < 1e-6
-    results["nyquist_seam_audit"] = {
+    results["nyquist_seam_check"] = {
         "sharp_M16384": {"k2_0": last_sh[1], "k2_Nyq": last_sh[2], "slope": sl_sh, "pred_2BO": 2*pred_BO},
         "smooth_uv_M16384": {"k2_0": last_sm[1], "k2_Nyq": last_sm[2], "slope": sl_sm, "pred_BO": pred_BO},
     }
     results["unit_tests"]["test6_nyquist_seam_and_smooth_uv"] = "PASS"
 
     # Test 7: Independent spectral-flow check: site-centred (2*beta^2) vs half-site drift
-    sf_audit = {}
+    sf_check = {}
     for label, off in [("site_centred", 0.0), ("half_site", 0.5)]:
         T384 = build_two_edge_toeplitz(384, h=5.0, w=2.0, offset=off)
         T768 = build_two_edge_toeplitz(768, h=5.0, w=2.0, offset=off)
         sv384 = linalg.svdvals(T384); sv768 = linalg.svdvals(T768)
         nld384 = -np.sum(np.log(sv384)); nld768 = -np.sum(np.log(sv768))
-        sf_audit[label] = {
+        sf_check[label] = {
             "differenced_det_slope_384_768": float((nld768 - nld384) / np.log(2.0)),
             "sv_local_exp_384_768": float(-(np.log(sv768[-1]**2) - np.log(sv384[-1]**2)) / np.log(2.0)),
         }
-    assert abs(sf_audit["site_centred"]["differenced_det_slope_384_768"] - 2.0*(5.0/(2*np.pi))**2) < 0.005
-    assert abs(sf_audit["half_site"]["differenced_det_slope_384_768"] - 2.0*(5.0/(2*np.pi))**2) > 0.03
-    results["spectral_flow_audit"] = sf_audit
+    assert abs(sf_check["site_centred"]["differenced_det_slope_384_768"] - 2.0*(5.0/(2*np.pi))**2) < 0.005
+    assert abs(sf_check["half_site"]["differenced_det_slope_384_768"] - 2.0*(5.0/(2*np.pi))**2) > 0.03
+    results["spectral_flow_check"] = sf_check
     results["unit_tests"]["test7_spectral_flow_site_vs_halfsite"] = "PASS"
 
     # Test 8: Independent N=65536 discrete-time antiperiodic lattice check of Pauli depletion
@@ -288,6 +288,18 @@ def run_all_tests():
         target = np.diag([np.cos(xi_t)**bin(s).count("1") for s in range(4)])
         max_jw_err = max(max_jw_err, float(np.linalg.norm(E_sub - target)))
     assert max_jw_err < 1e-14
+    # 9a-bis. Verify Corollary 7.1 (odd-sector electrical shot-noise quieting & defect-mode noise floor)
+    vac16 = np.zeros(16, dtype=complex); vac16[0] = 1.0
+    p_slot = 0.85
+    Omega16 = np.sqrt(1.0 - p_slot) * vac16 - np.sqrt(p_slot) * (a0.conj().T @ a1.conj().T @ vac16)
+    Psi_odd16 = (np.sqrt(1.0 - p_slot) * a0.conj().T + np.sqrt(p_slot) * a1) @ Omega16
+    var_Q_vac = float(np.real(Omega16.conj() @ (Q_R_jw @ Q_R_jw) @ Omega16))
+    var_Q_odd = float(np.real(Psi_odd16.conj() @ (Q_R_jw @ Q_R_jw) @ Psi_odd16))
+    mean_Q_odd = float(np.real(Psi_odd16.conj() @ Q_R_jw @ Psi_odd16))
+    assert abs(mean_Q_odd) < 1e-15 and abs((var_Q_odd - var_Q_vac) - (1.0 - 2.0 * p_slot)) < 1e-14
+    Def16 = a0.conj().T @ vac16
+    var_Q_def = float(np.real(Def16.conj() @ (Q_R_jw @ Q_R_jw) @ Def16))
+    assert abs(var_Q_def - 1.0) < 1e-15
 
     # 9b. Finite antiperiodic lattice check of <e^{i xi Q_R/e}> == <(cos xi)^{N_R}>,
     #     kappa_4(Q_R) == 3 Var(N_R) - 2 <N_R>, and Cov(Q_R^2, Q_L^2) == Cov(N_R, N_L)
@@ -299,7 +311,7 @@ def run_all_tests():
     U_neg_c = U_pos_c.conj()
     W_c = U_pos_c @ U_pos_c.conj().T
 
-    contact_map_audit = {"max_jw_fock_err": max_jw_err, "lattice_checks": {}}
+    contact_map_check = {"max_jw_fock_err": max_jw_err, "odd_sector_shot_noise_quieting_delta_varQ": float(var_Q_odd - var_Q_vac), "defect_mode_varQ_floor": var_Q_def, "lattice_checks": {}}
     for name, dth in [("pi/2", np.pi/2), ("2.5", 2.5)]:
         th_c = 0.5 * dth * (np.tanh((t_c + D_c/2)/2.0) - np.tanh((t_c - D_c/2)/2.0))
         ct, st = np.cos(th_c), np.sin(th_c)
@@ -340,13 +352,13 @@ def run_all_tests():
             cf_NR = float(np.exp(0.5 * np.linalg.slogdet(I2N_c + K_c.conj().T @ E_mat @ K_c @ E_mat)[1] - log_norm_c))
             max_cf_err = max(max_cf_err, abs(cf_contact - cf_NR))
         assert max_cf_err < 1e-13
-        contact_map_audit["lattice_checks"][name] = {
+        contact_map_check["lattice_checks"][name] = {
             "max_all_orders_cf_err": max_cf_err,
             "cov_Q2_minus_cov_NRL": float(abs(cov_Q2 - cov_NL)),
             "mean_NR": mNR,
             "3_VarNR_minus_2_meanNR": float(3*vNR - 2*mNR),
         }
-    results["channel_to_contact_map_audit"] = contact_map_audit
+    results["channel_to_contact_map_check"] = contact_map_check
     results["unit_tests"]["test9_exact_channel_to_contact_operator_map"] = "PASS"
 
 
@@ -427,7 +439,7 @@ def run_all_tests():
     tb_25 = run_realspace_tb_majorana_pauli(n=1600, dtheta=2.5, tau=1.0, n_steps=960)
     assert tb_pi["Delta_Nq"] < -0.05 and tb_pi["Delta_N1"] < -0.08 and tb_pi["Delta_N2"] > 0.0
     assert tb_25["Delta_N1"] < -0.05 and tb_25["Delta_N2"] > 0.0
-    results["realspace_tight_binding_mfg_audit"] = {
+    results["realspace_tight_binding_mfg_check"] = {
         "mfg_leviton_n400": mfg_bench,
         "two_majorana_chain_n1600_dth_pi": tb_pi,
         "two_majorana_chain_n1600_dth_2p5": tb_25,

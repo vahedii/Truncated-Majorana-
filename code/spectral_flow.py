@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Fixed Spectral-Flow & Finite-Section Singular-Value Audit
-for "A Truncated Majorana Shutter" (v1.1.0 archival release).
+Spectral-Flow & Finite-Section Singular-Value Check
+for "A Truncated Majorana Shutter".
 
 Computes exact finite-difference determinant slopes:
     slope_det = -(ln|det T_{N_2}| - ln|det T_{N_1}|) / ln(N_2 / N_1)
@@ -9,7 +9,7 @@ and local singular-value scaling exponents:
     exp_sv    = -(ln(s_min(N_2)^2) - ln(s_min(N_1)^2)) / ln(N_2 / N_1)
 for BOTH site-centred (offset=0, 3|N) and half-site (offset=0.5, 3|N) edges,
 explicitly demonstrating that the 2*beta^2 slope holds for site-centred edges
-over the audited range while drifting at a half-site offset toward the
+over the tested range while drifting at a half-site offset toward the
 two-sector near-zero crossover.
 
 License: MIT
@@ -30,7 +30,7 @@ def build_two_edge_toeplitz(N, h=5.0, w=2.0, offset=0.0):
     first_row = np.array([u_hat[(-k) % M] for k in range(N)])
     return linalg.toeplitz(first_col, first_row)
 
-def run_audit(N_list=(96, 192, 384, 768), h=5.0, w=2.0, offset=0.0):
+def run_check(N_list=(96, 192, 384, 768), h=5.0, w=2.0, offset=0.0):
     rows = []
     for N in N_list:
         T_N = build_two_edge_toeplitz(N, h=h, w=w, offset=offset)
@@ -39,7 +39,7 @@ def run_audit(N_list=(96, 192, 384, 768), h=5.0, w=2.0, offset=0.0):
         neg_log_det = float(-np.sum(np.log(svals)))
         rows.append((N, smin2, neg_log_det, float(svals[-2])))
     label = "site-centred" if offset == 0.0 else f"half-site (offset={offset})"
-    print(f"Spectral-flow audit [{label}, h={h}, w={w}] -- exact differenced slopes:")
+    print(f"Spectral-flow check [{label}, h={h}, w={w}] -- exact differenced slopes:")
     print(f"{'N':>6} {'s_min^2':>14} {'-ln|det T_N|':>14} {'slope_det(diff)':>16} {'exp_smin^2':>12} {'s_2':>10}")
     for i, (N, smin2, nld, s2) in enumerate(rows):
         if i == 0:
@@ -53,6 +53,6 @@ def run_audit(N_list=(96, 192, 384, 768), h=5.0, w=2.0, offset=0.0):
     return rows
 
 if __name__ == "__main__":
-    run_audit(offset=0.0)
+    run_check(offset=0.0)
     print()
-    run_audit(offset=0.5)
+    run_check(offset=0.5)

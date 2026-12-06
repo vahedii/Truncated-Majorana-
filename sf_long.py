@@ -1,6 +1,6 @@
 import numpy as np, sys
 sys.path.insert(0,'.')
-from audit_spectral_flow import svals
+from spectral_flow import svals
 h=5.0
 for (w,off) in ((2.0,0.5),(1.0,0.5),(2.0,0.0)):
     print(f"== h={h} w={w} offset={off}",flush=True)

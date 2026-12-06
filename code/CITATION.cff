@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or verification suite, please cite the accompanying manuscript and archival release."
 title: "A Truncated Majorana Shutter: Archival Verification and Figure Suite"
-version: 1.3.1
+version: 1.3.2
 date-released: 2026-12-07
 license: MIT
 doi: 10.5281/zenodo.24865834
@@ -14,14 +14,11 @@ authors:
 repository-code: "https://github.com/vahedii/Truncated-Majorana-"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24905946"
-    description: "Version-specific Zenodo archival DOI (v1.3.0)"
-  - type: doi
-    value: "10.5281/zenodo.24865835"
-    description: "Version-specific Zenodo archival DOI (v1.0.0)"
-  - type: doi
     value: "10.5281/zenodo.24865834"
     description: "Concept Zenodo archival DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24865835"
+    description: "Initial Zenodo snapshot (v1.0.0)"
   - type: other
     value: "arXiv:2608.30723"
     description: "Companion arXiv preprint"

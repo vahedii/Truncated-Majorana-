@@ -3,7 +3,7 @@
 import numpy as np, sys, mpmath as mp
 sys.path.insert(0,'.')
 from fastfcs import lnG_fast, Uplus
-print("== (1) endpoint audit: lattice slope of -ln|chi| in ln N vs 4*(1/2)(vartheta/2pi)^2 (4 = 2 edges x 2 Fermi points)")
+print("== (1) endpoint check: lattice slope of -ln|chi| in ln N vs 4*(1/2)(vartheta/2pi)^2 (4 = 2 edges x 2 Fermi points)")
 Us={N:Uplus(N) for N in (512,1024,2048)}
 def vt(dth,xi): 
     y=abs(np.sin(dth/2)*np.sin(xi/2)); return 4*np.arcsin(min(y,1.0)), y*y
@@ -13,7 +13,7 @@ for dth,xi,lab in ((np.pi/2,3.0,'just below'),(np.pi/2,np.pi,'ENDPOINT'),(2.0,2.
     s1=(v[1024]-v[512])/np.log(2); s2=(v[2048]-v[1024])/np.log(2)
     pred=4*0.5*(th/(2*np.pi))**2
     print(f"  dth={dth:.4f} xi={xi:.4f} ({lab}): y^2={y2:.4f} vartheta={th:.4f}  slopes {s1:.5f},{s2:.5f}  unfolded formula {pred:.5f}  folded {4*0.5*((min(th,2*np.pi-th))/(2*np.pi))**2:.5f}",flush=True)
-print("== (2) exact tanh form factor audit (mpmath quadrature vs confluent hypergeometric)")
+print("== (2) exact tanh form factor check (mpmath quadrature vs confluent hypergeometric)")
 mp.mp.dps=20
 def numeric(q,tau,dth,thm=0.3):
     th=lambda t: thm+dth/2*(1+mp.tanh(t/tau))
