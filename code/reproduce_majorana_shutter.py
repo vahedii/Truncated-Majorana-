@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-Archival Verification & Reproduction Suite (v1.2.0) for:
+Archival Verification & Reproduction Suite (v1.3.0) for:
 "A Truncated Majorana Shutter: Channel-Resolved Statistics, Topological Vacuum
 Orthogonality, and Pauli-Blocked Quasiparticle Depletion"
 
-Scope note: These nine unit-test suites verify exact algebraic, operator,
-ODE, and discrete-time lattice identities within the idealized multiplication
+Scope note: These ten unit-test suites verify exact algebraic, operator,
+ODE, and discrete-time lattice identities (Test 10: an independent real-space
+Majorana tight-binding ring) within the idealized multiplication
 and finite-band models analyzed in the manuscript. They validate mathematical
 consistency within those models rather than microscopic device realism.
 
@@ -20,6 +21,7 @@ import json
 import numpy as np
 from scipy import integrate, linalg
 from audit_spectral_flow import build_two_edge_toeplitz
+import tb_majorana_ring
 
 def smooth_ramp(x):
     ax = np.abs(x)
@@ -110,7 +112,7 @@ def jordan_wigner_ops(n_modes):
     return ops
 
 def run_all_tests():
-    results = {"version": "1.2.0", "unit_tests": {}}
+    results = {"version": "1.3.0", "unit_tests": {}}
 
     # Test 1: Independent RK4 finite-width Gudermannian contact vs singular point-splitting
     contact_audit = {}
@@ -348,9 +350,24 @@ def run_all_tests():
     results["channel_to_contact_map_audit"] = contact_map_audit
     results["unit_tests"]["test9_exact_channel_to_contact_operator_map"] = "PASS"
 
+    # Test 10: Independent real-space Majorana tight-binding ring (sign-changing junction bond
+    #          J0 = J tan(pi/4 - theta/2)); exact p = ||P_-^final O xi||^2, no multiplication kernel used.
+    tb = {}
+    for dth, w, M in [(np.pi, 2.0, 16384), (np.pi, 3.0, 16384), (np.pi, 3.0, 32768), (2.5, 3.0, 16384)]:
+        r = tb_majorana_ring.run(M, dth, w)
+        assert r["norm_err"] < 1e-10
+        assert r["dNq"] < 0.0 and r["dNR"] < 0.0 and r["dNL"] >= 0.0
+        tb["dth=%.4f_w=%.1f_M%d" % (dth, w, M)] = r
+    r2 = tb["dth=%.4f_w=2.0_M16384" % np.pi]
+    assert abs(r2["dNq"] - r2["dNq_IR"]) < 0.01                      # converged case matches the IR law
+    a, b = tb["dth=%.4f_w=3.0_M16384" % np.pi], tb["dth=%.4f_w=3.0_M32768" % np.pi]
+    assert abs(b["dNq"] - b["dNq_IR"]) < abs(a["dNq"] - a["dNq_IR"])  # monotone approach with bandwidth
+    results["tight_binding_ring_pauli_depletion"] = tb
+    results["unit_tests"]["test10_independent_tight_binding_ring_pauli_depletion"] = "PASS"
+
     with open("verification_results.json", "w") as f:
         json.dump(results, f, indent=2)
-    print("ALL 9 ARCHIVAL UNIT-TEST SUITES PASSED.")
+    print("ALL 10 ARCHIVAL UNIT-TEST SUITES PASSED.")
     return results
 
 if __name__ == "__main__":
