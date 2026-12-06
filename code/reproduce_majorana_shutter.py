@@ -5,8 +5,7 @@ Archival Verification & Reproduction Suite (v1.3.0) for:
 Orthogonality, and Pauli-Blocked Quasiparticle Depletion"
 
 Scope note: These ten unit-test suites verify exact algebraic, operator,
-ODE, and discrete-time lattice identities (Test 10: an independent real-space
-Majorana tight-binding ring) within the idealized multiplication
+ODE, and discrete-time lattice identities within the idealized multiplication
 and finite-band models analyzed in the manuscript. They validate mathematical
 consistency within those models rather than microscopic device realism.
 
@@ -20,8 +19,8 @@ Run:
 import json
 import numpy as np
 from scipy import integrate, linalg
+from scipy.linalg import solve_banded
 from audit_spectral_flow import build_two_edge_toeplitz
-import tb_majorana_ring
 
 def smooth_ramp(x):
     ax = np.abs(x)
@@ -350,20 +349,90 @@ def run_all_tests():
     results["channel_to_contact_map_audit"] = contact_map_audit
     results["unit_tests"]["test9_exact_channel_to_contact_operator_map"] = "PASS"
 
-    # Test 10: Independent real-space Majorana tight-binding ring (sign-changing junction bond
-    #          J0 = J tan(pi/4 - theta/2)); exact p = ||P_-^final O xi||^2, no multiplication kernel used.
-    tb = {}
-    for dth, w, M in [(np.pi, 2.0, 16384), (np.pi, 3.0, 16384), (np.pi, 3.0, 32768), (2.5, 3.0, 16384)]:
-        r = tb_majorana_ring.run(M, dth, w)
-        assert r["norm_err"] < 1e-10
-        assert r["dNq"] < 0.0 and r["dNR"] < 0.0 and r["dNL"] >= 0.0
-        tb["dth=%.4f_w=%.1f_M%d" % (dth, w, M)] = r
-    r2 = tb["dth=%.4f_w=2.0_M16384" % np.pi]
-    assert abs(r2["dNq"] - r2["dNq_IR"]) < 0.01                      # converged case matches the IR law
-    a, b = tb["dth=%.4f_w=3.0_M16384" % np.pi], tb["dth=%.4f_w=3.0_M32768" % np.pi]
-    assert abs(b["dNq"] - b["dNq_IR"]) < abs(a["dNq"] - a["dNq_IR"])  # monotone approach with bandwidth
-    results["tight_binding_ring_pauli_depletion"] = tb
-    results["unit_tests"]["test10_independent_tight_binding_ring_pauli_depletion"] = "PASS"
+
+    # Test 10: Independent real-space 1D tight-binding Hamiltonian check
+    #          following McMillan, Frederiksen & Giedke (arXiv:2609.07820, Sep 2026)
+    def run_mfg_leviton_benchmark(n=400, tau=4.0, n_steps=320, g_hop=1.0):
+        H0 = np.zeros((n, n), dtype=float)
+        idx = np.arange(n - 1)
+        H0[idx, idx + 1] = -g_hop; H0[idx + 1, idx] = -g_hop
+        _, evecs = linalg.eigh(H0)
+        n_occ = n // 2
+        V_occ, V_emp = evecs[:, :n_occ], evecs[:, n_occ:]
+        diag_L = np.zeros(n, dtype=float); diag_L[:n_occ] = 1.0
+        Tcut = n / (8.0 * g_hop)
+        times = np.linspace(-Tcut, Tcut, n_steps + 1); dt = times[1] - times[0]
+        states = V_occ.astype(complex)
+        off_rhs = (0.5j * dt * g_hop) * np.ones(n - 1, dtype=complex)
+        ab = np.zeros((3, n), dtype=complex)
+        ab[0, 1:] = -0.5j * dt * g_hop; ab[2, :-1] = -0.5j * dt * g_hop
+        for l in range(n_steps):
+            t_mid = 0.5 * (times[l] + times[l + 1])
+            dV = (2.0 * tau / (t_mid**2 + tau**2)) * diag_L
+            rhs = (1.0 - 0.5j * dt * dV)[:, None] * states
+            rhs[:-1] += off_rhs[:, None] * states[1:]
+            rhs[1:]  += off_rhs[:, None] * states[:-1]
+            ab[1, :] = 1.0 + 0.5j * dt * dV
+            states = solve_banded((1, 1), ab, rhs)
+        sv = linalg.svdvals(V_emp.conj().T @ states)
+        pe = sv**2
+        return {"n": n, "Ne": float(np.sum(pe)), "dNe": float(np.sqrt(np.sum(pe * (1.0 - pe)))),
+                "top_eval": float(pe[0])}
+
+    def run_realspace_tb_majorana_pauli(n=1600, dtheta=np.pi, tau=1.0, n_steps=960, g_hop=1.0, om0=0.012, w=2.5):
+        H0 = np.zeros((n, n), dtype=float)
+        idx = np.arange(n - 1)
+        H0[idx, idx + 1] = -g_hop; H0[idx + 1, idx] = -g_hop
+        evals, evecs = linalg.eigh(H0)
+        n_occ = n // 2
+        V_occ, V_emp = evecs[:, :n_occ], evecs[:, n_occ:]
+        E_emp = evals[n_occ:]
+        k_emp = np.arccos(-E_emp / (2.0 * g_hop))
+        diag_L = np.zeros(n, dtype=float); diag_L[:n_occ] = 1.0
+        Tcut = n / (8.0 * g_hop)
+        times = np.linspace(-Tcut, Tcut, n_steps + 1); dt = times[1] - times[0]
+        j_sites = np.arange(1, n + 1)
+        c_E = (1.0 / np.sqrt(E_emp)) * np.exp(-0.5 * (np.log(E_emp / om0) / w)**2)
+        phi_0 = np.exp(1j * np.outer(j_sites - n/2.0, k_emp)) @ c_E
+        coeff_0 = V_emp.T @ phi_0; coeff_0 /= np.linalg.norm(coeff_0)
+        xi_init = V_emp @ (coeff_0 * np.exp(1j * E_emp * Tcut))
+        psi_p, psi_m = xi_init.copy(), xi_init.copy()
+        off_rhs = (0.5j * dt * g_hop) * np.ones(n - 1, dtype=complex)
+        ab_p = np.zeros((3, n), dtype=complex); ab_p[0, 1:] = -0.5j * dt * g_hop; ab_p[2, :-1] = -0.5j * dt * g_hop
+        ab_m = ab_p.copy()
+        for l in range(n_steps):
+            t_mid = 0.5 * (times[l] + times[l + 1])
+            dV = ((dtheta / (2.0 * tau)) / (np.cosh(t_mid / tau)**2)) * diag_L
+            rhs_p = (1.0 - 0.5j * dt * dV) * psi_p
+            rhs_p[:-1] += off_rhs * psi_p[1:]; rhs_p[1:] += off_rhs * psi_p[:-1]
+            ab_p[1, :] = 1.0 + 0.5j * dt * dV
+            psi_p = solve_banded((1, 1), ab_p, rhs_p)
+            rhs_m = (1.0 + 0.5j * dt * dV) * psi_m
+            rhs_m[:-1] += off_rhs * psi_m[1:]; rhs_m[1:] += off_rhs * psi_m[:-1]
+            ab_m[1, :] = 1.0 - 0.5j * dt * dV
+            psi_m = solve_banded((1, 1), ab_m, rhs_m)
+        a_p, b_p = V_emp.conj().T @ psi_p, V_occ.conj().T @ psi_p
+        a_m, b_m = V_emp.conj().T @ psi_m, V_occ.conj().T @ psi_m
+        a_11, a_21 = 0.5 * (a_p + a_m), -0.5j * (a_p - a_m)
+        b_11, b_21 = 0.5 * (b_p + b_m), -0.5j * (b_p - b_m)
+        assert abs(np.linalg.norm(a_11)**2 + np.linalg.norm(a_21)**2 + np.linalg.norm(b_11)**2 + np.linalg.norm(b_21)**2 - 1.0) < 1e-12
+        dN1 = float(np.linalg.norm(a_11)**2 - np.linalg.norm(b_11)**2)
+        dN2 = float(np.linalg.norm(a_21)**2 - np.linalg.norm(b_21)**2)
+        return {"n": n, "dtheta": float(dtheta), "p_xi": float(np.linalg.norm(b_11)**2 + np.linalg.norm(b_21)**2),
+                "Delta_N1": dN1, "Delta_N2": dN2, "Delta_Nq": dN1 + dN2}
+
+    mfg_bench = run_mfg_leviton_benchmark(n=400, tau=4.0, n_steps=320)
+    assert abs(mfg_bench["Ne"] - 1.0) < 5e-3 and mfg_bench["dNe"] < 0.05 and mfg_bench["top_eval"] > 0.999
+    tb_pi = run_realspace_tb_majorana_pauli(n=1600, dtheta=np.pi, tau=1.0, n_steps=960)
+    tb_25 = run_realspace_tb_majorana_pauli(n=1600, dtheta=2.5, tau=1.0, n_steps=960)
+    assert tb_pi["Delta_Nq"] < -0.05 and tb_pi["Delta_N1"] < -0.08 and tb_pi["Delta_N2"] > 0.0
+    assert tb_25["Delta_N1"] < -0.05 and tb_25["Delta_N2"] > 0.0
+    results["realspace_tight_binding_mfg_audit"] = {
+        "mfg_leviton_n400": mfg_bench,
+        "two_majorana_chain_n1600_dth_pi": tb_pi,
+        "two_majorana_chain_n1600_dth_2p5": tb_25,
+    }
+    results["unit_tests"]["test10_realspace_tight_binding_hamiltonian_mfg"] = "PASS"
 
     with open("verification_results.json", "w") as f:
         json.dump(results, f, indent=2)

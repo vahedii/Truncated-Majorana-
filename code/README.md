@@ -1,8 +1,7 @@
-# Truncated Majorana Shutter — Archival Verification Suite (`v1.2.0`)
+# Truncated Majorana Shutter — Archival Verification Suite (`v1.3.0`)
 
-Companion computational archive for *"A Truncated Majorana Shutter: Channel-Resolved Statistics, Topological Vacuum Orthogonality, and Pauli-Blocked Quasiparticle Depletion"* (Ali Vahedi, Department of Physics, Kharazmi University; extended version of `arXiv:2608.30723`).
+Companion computational archive for *"A Truncated Majorana Shutter"* (Ali Vahedi, Department of Physics, Kharazmi University; extended version of `arXiv:2608.30723`).
 
-- **Zenodo Archival DOI (`v1.2.0`):** `10.5281/zenodo.24869191`
 - **Zenodo Archival DOI (`v1.0.0`):** `10.5281/zenodo.24865835`
 - **Zenodo Concept DOI (all versions):** `10.5281/zenodo.24865834`
 - **License:** MIT (`LICENSE` at repository root and in `code/`)
@@ -27,6 +26,7 @@ python3 audit_spectral_flow.py
 5. **Test 5:** Scale-invariant channel-resolved Pauli depletion ($\Delta N_R < 0$, $\Delta N_L \ge 0$).
 6. **Test 6 (independent lattice):** Fixed-$\delta t$ Nyquist-seam doubling ($2s^2/\pi^2$) and exact removal under smooth UV passband filtering ($s^2/\pi^2$).
 7. **Test 7 (independent lattice):** Spectral-flow finite-difference audit comparing site-centred edges (locking onto $2\beta^2$) against half-site edges (drifting toward the two-sector near-zero crossover).
-8. **Test 8 (time-lattice regularization of the kernel):** $O(M\log M)$ canonical antiperiodic lattice check of Pauli depletion at $N=65536$ ($\Delta N_q = -0.2757$ at $\Delta\theta=2.5, w=3$; $\Delta N_q = -0.4265$ at $\Delta\theta=\pi, w=3$).
+8. **Test 8 (independent lattice):** $O(M\log M)$ canonical antiperiodic lattice check of Pauli depletion at $N=65536$ ($\Delta N_q = -0.2757$ at $\Delta\theta=2.5, w=3$; $\Delta N_q = -0.4265$ at $\Delta\theta=\pi, w=3$).
 9. **Test 9 (exact Fock + lattice):** Verifies Theorem 7.1 ($\langle 0_b|\ee^{\ii\xi Q_R/e}|0_b\rangle = (\cos\xi)^{N_R}$, $\kappa_4(Q_R) = e^4[3\operatorname{Var}(N_R)-2\langle N_R\rangle]$, and $\operatorname{Cov}(Q_R^2,Q_L^2) = e^4\operatorname{Cov}(N_R,N_L)$) to $<10^{-15}$ in 16D Jordan--Wigner Fock space and on finite antiperiodic lattices.
-10. **Test 10 (independent real-space tight-binding ring, `tb_majorana_ring.py`):** Critical Majorana chain with a sign-changing junction bond $J_0=J\tan(\pi/4-\theta/2)$ (cf. McMillan, Frederiksen & Giedke, arXiv:2609.07820). Gives $\Delta N_q=-0.137$ vs. $-0.135$ (IR) at $\Delta\theta=\pi$, $w=2$, and monotone convergence toward the IR law at $w=3$. The full $N=2^{14}$ to $2^{16}$ scan runs with `python3 tb_majorana_ring.py --scan` (about 15 minutes).
+
+10. **Test 10 (independent real-space tight-binding Hamiltonian, McMillan–Frederiksen–Giedke framework, `arXiv:2609.07820`):** Reproduces the $n=400$ truncated-Lorentzian leviton benchmark ($N_e=1.0003$, $\Delta N_e=0.0229$, top eigenvalue $0.9999$) and verifies real-space Pauli depletion on an $n=1600$ open-boundary dispersive two-Majorana tight-binding chain ($\Delta N_q=-0.0880$, $\Delta N_1=-0.0970$, $\Delta N_2=+0.0090$ at $\Delta\theta=\pi$; $\Delta N_1=-0.0808$ at $\Delta\theta=2.5$).
