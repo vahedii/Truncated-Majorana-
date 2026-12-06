@@ -2,7 +2,8 @@
 
 Companion computational archive for *"A Truncated Majorana Shutter"* (Ali Vahedi, Department of Physics, Kharazmi University; extended version of `arXiv:2608.30723`).
 
-- **Zenodo Archival DOI (`v1.0.0`):** `10.5281/zenodo.24865835`
+- **Zenodo Archival DOI (`v1.3.0`):** `10.5281/zenodo.24905946`
+- **Initial snapshot (`v1.0.0`):** `10.5281/zenodo.24865835`
 - **Zenodo Concept DOI (all versions):** `10.5281/zenodo.24865834`
 - **License:** MIT (`LICENSE` at repository root and in `code/`)
 
